@@ -35,18 +35,19 @@
   },
   "require": {
     "php": "^8.3",
-    "laravel/framework": "^13.0",
+    "laravel/framework": "^13.17",
     "laravel/tinker": "^3.0",
     "tastyigniter/core": "^4.4"
   },
   "require-dev": {
     "fakerphp/faker": "^1.23",
     "laravel/pail": "^1.2.5",
+    "laravel/pao": "^1.0.6",
     "laravel/pint": "^1.27",
     "laravel/sail": "^1.41",
     "mockery/mockery": "^1.6",
     "nunomaduro/collision": "^8.6",
-    "phpunit/phpunit": "^12.5"
+    "phpunit/phpunit": "^12.5.12"
   },
   "autoload": {
     "psr-4": {
@@ -61,6 +62,14 @@
     }
   },
   "scripts": {
+    "dev": [
+      "Composer\\Config::disableProcessTimeout",
+      "@php artisan dev"
+    ],
+    "test": [
+      "@php artisan config:clear --ansi @no_additional_args",
+      "@php artisan test"
+    ],
     "post-autoload-dump": [
       "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
       "Igniter\\Flame\\Support\\ComposerScripts::postAutoloadDump",
@@ -77,10 +86,6 @@
     ],
     "pre-package-uninstall": [
       "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
-    ],
-    "test": [
-      "@php artisan config:clear --ansi",
-      "@php artisan test"
     ]
   },
   "extra": {

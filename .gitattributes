@@ -1,6 +1,15 @@
+* text=auto eol=lf
+
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.php diff=php
+
 *.css linguist-vendored
 *.scss linguist-vendored
 *.js linguist-vendored
 
-# Set the default behavior, in case people don't have core.autocrlf set.
-text=auto
+/.github export-ignore
+CHANGELOG.md export-ignore
+.styleci.yml export-ignore
